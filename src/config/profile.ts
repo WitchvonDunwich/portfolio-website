@@ -5,7 +5,9 @@ export const profile = {
   name: "Kimberly",
   role: "Digital Solutions Engineer",
   focus: "AI & Automation",
+  label: "Computer Science · SIM UOW · Singapore",
   headline: ["Hi, I'm Kimberly.", "I design and build things that are easy to use and nice to look at."],
+  headlineHighlight: "design and build", // These words in the headline get a lilac highlight
   intro: "I study computer science and focus on UX/UI design and AI. I also run marketing for SIM ITClub.",
   email: "[your@email.com]",
   linkedin: "[https://www.linkedin.com/in/your-name]",

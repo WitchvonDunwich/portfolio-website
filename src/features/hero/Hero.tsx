@@ -1,20 +1,30 @@
-import { existsSync } from "node:fs";
-import path from "node:path";
 import { ImageSlot } from "@/components/ImageSlot";
 import { Label } from "@/components/Label";
 import { profile } from "@/config/profile";
 
-const hasCv = existsSync(path.join(process.cwd(), "public", profile.cvUrl));
+// Wraps the chosen words in a lilac highlight. Other text stays plain.
+function Highlight({ text, words }: { text: string; words: string }) {
+  const start = words ? text.indexOf(words) : -1;
+  if (start === -1) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, start)}
+      <mark className="highlight">{words}</mark>
+      {text.slice(start + words.length)}
+    </>
+  );
+}
 
 export function Hero() {
   return (
     <section id="top" className="mx-auto max-w-6xl px-5 pt-14 md:px-10 md:pt-20">
       <div className="grid gap-12 md:grid-cols-[1.25fr_1fr] md:gap-16">
         <div className="md:pt-8">
+          <Label className="rise">{profile.label}</Label>
           <h1 className="mt-5 text-[2.6rem] font-medium leading-[1.05] tracking-tight md:text-6xl">
             {profile.headline.map((line, i) => (
               <span key={line} className="rise block" style={{ ["--i" as string]: i + 1 }}>
-                {line}
+                <Highlight text={line} words={profile.headlineHighlight} />
               </span>
             ))}
           </h1>
@@ -25,11 +35,9 @@ export function Hero() {
             <a href="#projects" className="rounded-full bg-accent px-5 py-2.5 text-paper hover:bg-ink">
               See my projects ↓
             </a>
-            {hasCv && (
-              <a href={profile.cvUrl} download className="rounded-full border border-ink px-5 py-2.5 hover:border-accent hover:text-accent">
-                Download CV
-              </a>
-            )}
+            <a href={profile.cvUrl} download className="rounded-full border border-ink px-5 py-2.5 hover:border-accent hover:text-accent">
+              Download Resume
+            </a>
           </div>
         </div>
 
