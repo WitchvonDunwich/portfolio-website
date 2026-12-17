@@ -1,0 +1,133 @@
+"use client";
+
+import { useState } from "react";
+import { ImageSlot } from "@/components/ImageSlot";
+import { Section } from "@/components/Section";
+import type { Project, ProjectCategory } from "@/types";
+
+type Props = {
+  categories: { id: ProjectCategory; label: string }[];
+  projects: Project[];
+};
+
+// The whole Projects section. The tabs sit on the right, on the same line as the title.
+// UX/UI & AI: big image card, then title, one line and tags.
+function ProjectCard({ project }: { project: Project }) {
+  const inner = (
+    <>
+      <ImageSlot
+        src={project.image}
+        alt={`${project.title} preview`}
+        sizes="(min-width: 768px) 40vw, 100vw"
+        className="aspect-[16/10] transition-transform duration-200 group-hover:scale-[1.02] motion-reduce:transition-none"
+      />
+      <div className="mt-4 flex items-baseline justify-between gap-4">
+        <h3 className="text-2xl font-medium leading-tight tracking-tight transition-colors duration-200 group-hover:text-accent">
+          {project.title}
+        </h3>
+        <span className="shrink-0 font-mono text-xs text-muted">{project.year}</span>
+      </div>
+      <p className="mt-1.5 text-body">{project.summary}</p>
+      <ul className="mt-3 flex flex-wrap gap-1.5">
+        {project.tags.map((tag) => (
+          <li key={tag} className="rounded-full bg-lilac px-2.5 py-0.5 font-mono text-[11px] text-ink">
+            {tag}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+  return (
+    <li className="group">
+      {project.link ? (
+        <a href={project.link} target="_blank" rel="noreferrer" className="block">
+          {inner}
+        </a>
+      ) : (
+        inner
+      )}
+    </li>
+  );
+}
+
+// Graphic design: image tile grid, so the visuals lead.
+function GraphicTile({ project }: { project: Project }) {
+  const inner = (
+    <>
+      <ImageSlot
+        src={project.image}
+        alt={project.title}
+        sizes="(min-width: 768px) 33vw, 50vw"
+        className="aspect-[4/5] transition-transform duration-200 group-hover:scale-[1.02] motion-reduce:transition-none"
+      />
+      <h3 className="mt-3 font-medium transition-colors group-hover:text-accent">{project.title}</h3>
+      <p className="font-mono text-[11px] text-muted">
+        {project.tags.join(" · ")} · {project.year}
+      </p>
+    </>
+  );
+  return (
+    <li className="group">
+      {project.link ? (
+        <a href={project.link} target="_blank" rel="noreferrer" className="block">
+          {inner}
+        </a>
+      ) : (
+        inner
+      )}
+    </li>
+  );
+}
+
+export function ProjectTabs({ categories, projects }: Props) {
+  const [active, setActive] = useState<ProjectCategory>(categories[0].id);
+  const list = projects.filter((p) => p.category === active);
+
+  // The tabs sit on the right, on the same line as the "Projects" title.
+  const tabs = (
+    <div role="tablist" aria-label="Project type" className="flex gap-2">
+      {categories.map((c) => {
+        const selected = c.id === active;
+        const count = projects.filter((p) => p.category === c.id).length;
+        return (
+          <button
+            key={c.id}
+            type="button"
+            role="tab"
+            id={`tab-${c.id}`}
+            aria-selected={selected}
+            aria-controls="projects-panel"
+            onClick={() => setActive(c.id)}
+            className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
+              selected ? "border-ink bg-ink text-paper" : "border-line bg-paper hover:border-ink"
+            }`}
+          >
+            {c.label} <span className={`font-mono text-[11px] ${selected ? "text-support" : "text-muted"}`}>{count}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+
+  return (
+    <Section id="projects" title="Projects" aside={tabs}>
+      <div>
+        <div id="projects-panel" role="tabpanel" aria-labelledby={`tab-${active}`} className="min-w-0">
+          {active === "graphic" ? (
+            <ul key={active} className="tab-in grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-6">
+              {list.map((p) => (
+                <GraphicTile key={p.id} project={p} />
+              ))}
+            </ul>
+          ) : (
+            <ul key={active} className="tab-in grid gap-x-8 gap-y-14 sm:grid-cols-2">
+              {list.map((p) => (
+                <ProjectCard key={p.id} project={p} />
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+    </Section>
+  );
+}

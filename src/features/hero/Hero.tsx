@@ -17,9 +17,9 @@ function Highlight({ text, words }: { text: string; words: string }) {
 
 export function Hero() {
   return (
-    <section id="top" className="mx-auto max-w-6xl px-5 pt-14 md:px-10 md:pt-20">
+    <section id="top" className="mx-auto max-w-6xl px-5 pb-16 pt-14 md:px-10 md:pb-20 md:pt-20">
       <div className="grid gap-12 md:grid-cols-[1.25fr_1fr] md:gap-16">
-        <div className="md:pt-8">
+        <div>
           <Label className="rise">{profile.label}</Label>
           <h1 className="mt-5 text-[2.6rem] font-medium leading-[1.05] tracking-tight md:text-6xl">
             {profile.headline.map((line, i) => (
@@ -41,13 +41,17 @@ export function Hero() {
           </div>
         </div>
 
-        <ImageSlot
-          src={profile.heroImage}
-          alt={`${profile.name}`}
-          hint="Photo or project still"
-          priority
-          className="rise aspect-[4/5] w-full max-w-md justify-self-center !bg-lilac md:justify-self-end [--i:2]"
-        />
+        {/* Desktop: the photo is as tall as the text column, so its top lines up with the label
+            and its bottom lines up with the buttons. */}
+        <div className="flex justify-center md:justify-end">
+          <ImageSlot
+            src={profile.heroImage}
+            alt={`${profile.name}`}
+            hint="Photo or project still"
+            priority
+            className="rise aspect-[4/5] w-full max-w-sm !bg-lilac md:h-full md:w-auto md:max-w-none [--i:2]"
+          />
+        </div>
       </div>
     </section>
   );

@@ -98,9 +98,19 @@ body {
   to { background-size: 100% 0.32em; }
 }
 
+/* Projects: soft fade when switching tabs. */
+@keyframes tab-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+.tab-in {
+  animation: tab-in 250ms ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .rise, .panel-in { animation: none; opacity: 1; transform: none; }
+  .tab-in { animation: none; }
   .highlight { animation: none; background-size: 100% 0.32em; }
   .js-reveal [data-reveal] { opacity: 1; transition: none; }
 }

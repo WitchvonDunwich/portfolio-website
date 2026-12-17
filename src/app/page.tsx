@@ -1,5 +1,7 @@
 import { Navbar } from "@/components/Navbar";
+import { About } from "@/features/about/About";
 import { Hero } from "@/features/hero/Hero";
+import { Projects } from "@/features/projects/Projects";
 
 export default function Home() {
   return (
@@ -7,7 +9,10 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        {/* Next: Work, Experience, About, Contact, AI chat */}
+        <Projects />
+        {/* Next: Experience and Education go here, before About */}
+        <About />
+        {/* Next: Contact, AI chat */}
       </main>
     </>
   );
