@@ -1,0 +1,25 @@
+// Edit this file to change the text on the site.
+// Text in [brackets] is a placeholder. Replace it with your real details.
+
+export const profile = {
+  name: "Kimberly",
+  role: "Digital Solutions Engineer",
+  focus: "AI & Automation",
+  headline: ["Hi, I'm Kimberly.", "I design and build things that are easy to use and nice to look at."],
+  intro: "I study computer science and focus on UX/UI design and AI. I also run marketing for SIM ITClub.",
+  email: "[your@email.com]",
+  linkedin: "[https://www.linkedin.com/in/your-name]",
+  github: "[https://github.com/your-name]",
+  cvUrl: "/cv.pdf", // Put your CV in /public/cv.pdf
+  heroImage: "/images/profile-photo-1.jpg", // Example: "/images/hero.jpg" (put the file in /public/images)
+  portrait: "", // Example: "/images/portrait.jpg"
+};
+
+// Same order as the sections on the page.
+export const navItems = [
+  { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
+  { id: "education", label: "Education" },
+  { id: "about", label: "About" },
+  { id: "contact", label: "Contact" },
+] as const;
