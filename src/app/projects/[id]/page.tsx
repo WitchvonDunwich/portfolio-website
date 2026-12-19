@@ -124,7 +124,7 @@ function findProject(id: string) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = findProject((await params).id);
-  return project ? { title: `${project.title} · Kimberly`, description: project.summary } : {};
+  return project ? { title: `${project.title} | Kimberly Goh`, description: project.summary } : {};
 }
 
 export default async function ProjectPage({ params }: Props) {

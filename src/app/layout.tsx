@@ -7,7 +7,7 @@ const grotesk = Space_Grotesk({ variable: "--font-grotesk", subsets: ["latin"] }
 const mono = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: `${profile.name} | ${profile.role}`,
+  title: "Kimberly Goh | UX/UI Designer",
   description: profile.intro,
 };
 
