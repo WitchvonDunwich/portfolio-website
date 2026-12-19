@@ -1,11 +1,5 @@
-import { achievements, experience, type ExperienceKind } from "./data";
-
-// Badge colour for each kind of work.
-const badge: Record<ExperienceKind, string> = {
-  Tech: "bg-accent text-paper",
-  Design: "bg-lilac text-ink",
-  Marketing: "bg-ink text-paper",
-};
+import Link from "next/link";
+import { achievements, experience } from "./data";
 
 export function Experience() {
   return (
@@ -25,16 +19,11 @@ export function Experience() {
             >
               <div className="flex items-center gap-3 md:block">
                 <p className="font-mono text-xs text-muted">{item.period}</p>
-                <span
-                  className={`inline-block rounded px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] md:mt-2 ${badge[item.kind]}`}
-                >
-                  {item.kind}
-                </span>
               </div>
-              <div className="max-w-2xl">
-                <h3 className="text-3xl font-medium leading-tight tracking-tight md:text-4xl">{item.role}</h3>
-                <p className="mt-2 font-mono text-xs text-muted">{item.org}</p>
-                <ul className="mt-5 space-y-2 text-body">
+              <div className="max-w-4xl">
+                <h3 className="text-xl font-medium leading-snug tracking-tight md:text-2xl">{item.role}</h3>
+                <p className="mt-1 text-muted">{item.org}</p>
+                <ul className="mt-4 space-y-2 leading-relaxed text-body">
                   {item.points.map((pt) => (
                     <li key={pt} className="flex gap-3">
                       <span aria-hidden className="text-muted">—</span>
@@ -42,7 +31,7 @@ export function Experience() {
                     </li>
                   ))}
                 </ul>
-                <ul className="mt-5 flex flex-wrap gap-1.5">
+                <ul className="mt-4 flex flex-wrap gap-1.5">
                   {item.tags.map((tag) => (
                     <li key={tag} className="rounded-full bg-lilac px-2.5 py-0.5 font-mono text-[11px] text-ink">
                       {tag}
@@ -54,32 +43,48 @@ export function Experience() {
           ))}
         </ol>
 
-        <div className="mt-16 flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="text-2xl font-medium tracking-tight">Achievements</h3>
-          <p className="font-mono text-xs text-muted">Awards · Certificates · Contests</p>
-        </div>
-        <ul className="mt-6 border-b border-line">
+      </div>
+    </section>
+  );
+}
+
+// Achievements: its own section, so it has a full-width line on top and a navbar link.
+export function Achievements() {
+  return (
+    <section id="achievements" aria-labelledby="achievements-title" className="border-t border-line py-20 md:py-24">
+      <div className="mx-auto max-w-6xl px-5 md:px-10">
+        <h2 id="achievements-title" className="mb-8 text-3xl font-medium tracking-tight md:text-4xl">
+          Achievements
+        </h2>
+        <ol className="border-t border-line">
           {achievements.map((a) => (
             <li
               key={a.title}
-              className="grid gap-1 border-t border-line py-4 sm:grid-cols-[12rem_1fr] sm:gap-6"
+              className="grid gap-4 border-b border-line py-8 md:grid-cols-[10rem_1fr] md:gap-8"
             >
-              <p className="font-mono text-xs text-muted sm:pt-1">{a.meta}</p>
-              <div>
-                <h4 className="text-lg font-medium">
-                  {a.link ? (
+              <div className="flex items-center gap-3 md:block">
+                <p className="font-mono text-xs text-muted">{a.date}</p>
+              </div>
+              <div className="max-w-4xl">
+                <h3 className="text-xl font-medium leading-snug tracking-tight">
+                  {a.link?.startsWith("/") ? (
+                    <Link href={a.link} className="underline decoration-line underline-offset-4 hover:text-accent">
+                      {a.title}
+                    </Link>
+                  ) : a.link ? (
                     <a href={a.link} target="_blank" rel="noreferrer" className="hover:text-accent">
                       {a.title} ↗
                     </a>
                   ) : (
                     a.title
                   )}
-                </h4>
-                <p className="text-sm text-body">{a.text}</p>
+                </h3>
+                <p className="mt-1 text-muted">{a.from}</p>
+                <p className="mt-3 leading-relaxed text-body">{a.text}</p>
               </div>
             </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </section>
   );

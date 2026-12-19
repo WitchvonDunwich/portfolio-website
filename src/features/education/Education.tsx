@@ -9,7 +9,6 @@ export function Education() {
           <h2 id="education-title" className="text-3xl font-medium tracking-tight md:text-4xl">
             Education
           </h2>
-          <span className="font-mono text-xs text-muted">Diploma + degree</span>
         </div>
 
         <ol>

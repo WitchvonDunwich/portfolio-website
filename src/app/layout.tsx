@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${grotesk.variable} ${mono.variable} antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${grotesk.variable} ${mono.variable} antialiased`}>
       <body className="min-h-screen overflow-x-clip font-sans">{children}</body>
     </html>
   );

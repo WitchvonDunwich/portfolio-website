@@ -21,6 +21,7 @@ export const profile = {
 export const navItems = [
   { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
+  { id: "achievements", label: "Achievements" },
   { id: "education", label: "Education" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },

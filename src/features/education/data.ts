@@ -12,19 +12,19 @@ export type EducationItem = {
 
 export const education: EducationItem[] = [
   {
-    period: "[20XX] — Now",
+    period: "Oct 2025 — Sep 2027",
     level: "Degree",
     current: true,
-    title: "BSc Computer Science",
-    school: "SIM · University of Wollongong · Singapore",
-    details: "Focus: UX/UI, AI, web development. [Final project: title, one line]",
+    title: "Bachelor of Computer Science (AI, Big Data and Cyber Security)",
+    school: "University of Wollongong · SIM Global Education · Singapore"
   },
+
   {
-    period: "[20XX — 20XX]",
+    period: "Oct 2024 — Sep 2025",
     level: "Diploma",
     current: false,
-    title: "[Diploma in Course]",
-    school: "[School] · [City]",
-    details: "[Focus: Focus, Focus. GPA / award: if good, add it]",
+    title: "Diploma in Information Technology",
+    school: "SIM Global Education · Singapore",
+    details: "GPA 3.875.",
   },
 ];

@@ -14,16 +14,16 @@ export const aboutStory = [
 
 // Skills, grouped. Design first, because that is your main focus.
 export const skillGroups = [
-  { title: "Design", items: ["UX/UI design", "Figma", "Prototyping", "[User research]"] },
-  { title: "Tech & AI", items: ["Next.js, TypeScript", "Tailwind CSS", "[AI tools you use]"] },
-  { title: "Marketing", items: ["Graphic design", "Social media", "Event campaigns"] },
+  { title: "UX/UI Design", items: ["Prototyping", "Figma", "Illustrator"] },
+  { title: "Tech & AI", items: ["HTML, CSS, JavaScript", "Java, Python, SQL", "Cybersecurity basics"] },
+  { title: "Marketing", items: ["Graphic design", "Social media", "Copywriting"] },
 ];
 
 // Small facts shown next to the story. Delete any you don't want.
 export const quickFacts = [
   { label: "Based in", value: "Singapore" },
   { label: "Studying", value: "Computer Science, SIM UOW" },
-  { label: "Open to", value: "[Internship / full-time, from Month Year]" },
+  { label: "Speaks", value: "English, Bahasa Indonesia" },
 ];
 
 // Photos in the About pile. The first one shows on top. Click the pile to see the next.
