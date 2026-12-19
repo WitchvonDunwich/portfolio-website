@@ -46,6 +46,13 @@ export type Achievement = {
 // Newest first.
 export const achievements: Achievement[] = [
   {
+    date: "10 Dec 2026",
+    title: "Supabase Builder Day · Participant",
+    from: "Supabase",
+    text: "Built Doodle Rush in under 90 minutes, a web app that gives players 30 seconds to draw a prompt. A new prompt appears every two minutes.",
+    link: "https://doodle-rush-lovat.vercel.app",
+  },
+  {
     date: "25 Jun 2026",
     title: "Impetus Award",
     from: "SIM · Student Leaders Awards and Appreciation Night 2026",
@@ -60,8 +67,9 @@ export const achievements: Achievement[] = [
   },
   {
     date: "Mar 2026",
-    title: "Surebo?",
-    from: "HackOMania 2026 · Ahrefs \"AI for Good\" challenge",
-    text: "A 24-hour hackathon. Designed the mobile-first UI/UX for an AI web app that lets seniors paste a suspicious WhatsApp message and receive an instant fact-check.",
+    title: "HackOMania 2026 · Participant",
+    from: "Ahrefs \"AI for Good\" challenge",
+    text: "Built Surebo? with my team, an AI web app that lets seniors paste a suspicious WhatsApp message and get an instant fact-check. I reviewed, refined and tested the front end, and supported the team where needed.",
+    link: "https://github.com/AlexBearBear0319/surebo-check",
   },
 ];
