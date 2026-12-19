@@ -317,16 +317,6 @@ export const projects: Project[] = [
       limitations: "We only had time for one version of the design. Testers liked the colours and fonts, but some said it felt too safe for an art school, and asked for more playful shapes, fonts or motion.",
     },
   },
-  {
-    id: "uxui-3",
-    title: "This portfolio",
-    summary: "Designed in Figma and built with Next.js, with an AI chat that answers from my own notes.",
-    category: "uxui-ai",
-    tags: ["Figma", "Next.js", "AI"],
-    year: "2026",
-    image: null,
-    link: null,
-  },
 
   // Graphic design (ITClub and other work)
   {
