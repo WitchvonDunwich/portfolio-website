@@ -9,9 +9,9 @@ export const profile = {
   headline: ["Hi, I'm Kimberly.", "I design and build things that are easy to use and nice to look at."],
   headlineHighlight: "design and build", // These words in the headline get a lilac highlight
   intro: "I study computer science and focus on UX/UI design & AI. I also run marketing for SIM ITClub, graphic design is my passion.",
-  email: "[your@email.com]",
-  linkedin: "[https://www.linkedin.com/in/your-name]",
-  github: "[https://github.com/your-name]",
+  email: "by.kimberly.goh@gmail.com",
+  linkedin: "https://www.linkedin.com/in/kimberly-goh-k/",
+  github: "https://github.com/WitchvonDunwich",
   cvUrl: "/cv.pdf", // Put your CV in /public/cv.pdf
   heroImage: "/images/about-photo-bw.jpg", // Example: "/images/hero.jpg" (put the file in /public/images)
   portrait: "/images/profile-photo-1.jpg", // Example: "/images/portrait.jpg"

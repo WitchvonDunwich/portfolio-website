@@ -4,7 +4,7 @@
 export type EducationItem = {
   period: string;
   level: "Degree" | "Diploma";
-  current: boolean; // true = "Studying now" badge and a filled dot
+  current: boolean; // true = filled blue dot on the timeline
   title: string;
   school: string;
   details?: string; // optional, e.g. GPA
@@ -12,7 +12,7 @@ export type EducationItem = {
 
 export const education: EducationItem[] = [
   {
-    period: "Oct 2025 — Sep 2027",
+    period: "Oct 2025 — Now",
     level: "Degree",
     current: true,
     title: "Bachelor of Computer Science (AI, Big Data and Cyber Security)",

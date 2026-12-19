@@ -11,13 +11,15 @@ import type { CaseStudyBlock } from "@/types";
 type Props = { params: Promise<{ id: string }> };
 
 // A titled list of blocks: label on the left, title and text, then images.
-// Puts phone blocks that come one after another into one group, so they can sit two per row.
+// Puts phone (or pair) blocks that come one after another into one group, so they can sit two per row.
 function groupBlocks(blocks: CaseStudyBlock[]): (CaseStudyBlock | CaseStudyBlock[])[] {
   const out: (CaseStudyBlock | CaseStudyBlock[])[] = [];
+  const kind = (b: CaseStudyBlock) => (b.phone ? "phone" : b.pair ? "pair" : null);
   for (const block of blocks) {
     const last = out[out.length - 1];
-    if (block.phone && Array.isArray(last)) last.push(block);
-    else out.push(block.phone ? [block] : block);
+    const k = kind(block);
+    if (k && Array.isArray(last) && kind(last[0]) === k) last.push(block);
+    else out.push(k ? [block] : block);
   }
   return out;
 }
@@ -43,7 +45,7 @@ function Blocks({ id, title, blocks, lilac = false }: { id: string; title: strin
             )}
           </div>
         </div>
-        {!block.compact && (
+        {!block.compact && !block.textOnly && (
         <figure className="mt-8">
           {block.scroll ? (
             <div className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 md:mx-0 md:px-0">
@@ -84,13 +86,27 @@ function Blocks({ id, title, blocks, lilac = false }: { id: string; title: strin
       </h2>
       <div className="mt-10 space-y-20 md:space-y-28">
         {groupBlocks(blocks).map((group) => Array.isArray(group) ? (
-          // Phone features: two per row, text on top and phones below
+          // Phone or pair features: two per row, text on top and images below
           <div key={group[0].title} className="grid gap-x-12 gap-y-16 md:grid-cols-2">
             {group.map((block) => (
               <article key={block.title}>
                 <span className="font-mono text-xs text-muted">{block.label}</span>
                 <h3 className="mt-3 text-2xl font-medium tracking-tight">{block.title}</h3>
                 <p className="mt-2 max-w-md text-lg leading-relaxed text-body">{block.text}</p>
+                {block.pair ? (
+                  // Pair: one screen, as wide as the column
+                  <div className="mt-6 space-y-4">
+                    {block.images.map((img) => (
+                      <ImageSlot
+                        key={img.src}
+                        src={img.src}
+                        alt={img.alt}
+                        sizes="(min-width: 768px) 520px, 100vw"
+                        className={`${block.aspect ?? "aspect-[1.6]"} w-full rounded-xl`}
+                      />
+                    ))}
+                  </div>
+                ) : (
                 <div className="mt-6 flex gap-4">
                   {block.images.map((img) => (
                     <ImageSlot
@@ -102,6 +118,7 @@ function Blocks({ id, title, blocks, lilac = false }: { id: string; title: strin
                     />
                   ))}
                 </div>
+                )}
               </article>
             ))}
           </div>
@@ -188,7 +205,7 @@ export default async function ProjectPage({ params }: Props) {
         </dl>
 
         <Blocks id="inside" title="Take a look inside" blocks={study.inside} />
-        {study.process && <Blocks id="process" title="How I made it" blocks={study.process} lilac />}
+        {study.process && <Blocks id="process" title={study.processTitle ?? "How I made it"} blocks={study.process} lilac />}
 
         {study.limitations && (
           <section aria-labelledby="limits-title" className="mt-20 grid gap-3 md:mt-28 md:grid-cols-[12rem_1fr] md:gap-8">

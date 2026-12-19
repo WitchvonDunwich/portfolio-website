@@ -6,7 +6,6 @@ export type ExperienceItem = {
   role: string;
   org: string;
   points: string[];
-  tags: string[];
 };
 
 export const experience: ExperienceItem[] = [
@@ -17,7 +16,6 @@ export const experience: ExperienceItem[] = [
     points: [
       "Lead the design direction for club marketing materials, including recruitment and promotional content.",
     ],
-    tags: ["Branding", "Graphic design", "Team lead"],
   },
   {
     period: "Jan — Aug 2026",
@@ -28,14 +26,12 @@ export const experience: ExperienceItem[] = [
       "Designed event recap posts and wrote copy for social media and campaign materials.",
       "Worked with other student clubs to coordinate cross-promotion.",
     ],
-    tags: ["Social media", "Copywriting", "Graphic design"],
   },
   {
     period: "Jan 2026",
     role: "GitHub Workshop Facilitator",
     org: "SIM IT Club · Singapore Institute of Management",
     points: ["Assisted participants with technical troubleshooting during the workshop."],
-    tags: ["GitHub", "Teaching"],
   },
 ];
 

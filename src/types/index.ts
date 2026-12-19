@@ -26,6 +26,8 @@ export type CaseStudy = {
   inside: CaseStudyBlock[];
   /** "How I made it": ideas and process. Optional. */
   process?: CaseStudyBlock[];
+  /** Title of the process section. Default: "How I made it" */
+  processTitle?: string;
   /** Short note on what the project does not cover */
   limitations?: string;
 };
@@ -50,4 +52,8 @@ export type CaseStudyBlock = {
   /** Phone screens: show the text on the left and the phones on the right */
   phone?: boolean;
   caption?: string;
+  /** Two per row: text on top, one screen below as wide as the column */
+  pair?: boolean;
+  /** Text only, no image and no empty image box */
+  textOnly?: boolean;
 };

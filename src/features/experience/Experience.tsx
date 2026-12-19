@@ -15,10 +15,12 @@ export function Experience() {
           {experience.map((item) => (
             <li
               key={`${item.period}-${item.role}`}
-              className="grid gap-4 border-b border-line py-8 md:grid-cols-[10rem_1fr] md:gap-8 md:py-10"
+              className="grid gap-4 border-b border-line py-8 md:grid-cols-[12rem_1fr] md:items-baseline md:gap-8 md:py-10"
             >
-              <div className="flex items-center gap-3 md:block">
-                <p className="font-mono text-xs text-muted">{item.period}</p>
+              <div>
+                <p className="inline-block rounded-md bg-lilac px-2 py-0.5 font-mono text-sm text-ink">
+                  {item.period}
+                </p>
               </div>
               <div className="max-w-4xl">
                 <h3 className="text-xl font-medium leading-snug tracking-tight md:text-2xl">{item.role}</h3>
@@ -28,13 +30,6 @@ export function Experience() {
                     <li key={pt} className="flex gap-3">
                       <span aria-hidden className="text-muted">—</span>
                       <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
-                <ul className="mt-4 flex flex-wrap gap-1.5">
-                  {item.tags.map((tag) => (
-                    <li key={tag} className="rounded-full bg-lilac px-2.5 py-0.5 font-mono text-[11px] text-ink">
-                      {tag}
                     </li>
                   ))}
                 </ul>
