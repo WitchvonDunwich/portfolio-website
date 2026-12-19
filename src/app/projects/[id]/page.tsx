@@ -11,53 +11,102 @@ import type { CaseStudyBlock } from "@/types";
 type Props = { params: Promise<{ id: string }> };
 
 // A titled list of blocks: label on the left, title and text, then images.
+// Puts phone blocks that come one after another into one group, so they can sit two per row.
+function groupBlocks(blocks: CaseStudyBlock[]): (CaseStudyBlock | CaseStudyBlock[])[] {
+  const out: (CaseStudyBlock | CaseStudyBlock[])[] = [];
+  for (const block of blocks) {
+    const last = out[out.length - 1];
+    if (block.phone && Array.isArray(last)) last.push(block);
+    else out.push(block.phone ? [block] : block);
+  }
+  return out;
+}
+
 function Blocks({ id, title, blocks, lilac = false }: { id: string; title: string; blocks: CaseStudyBlock[]; lilac?: boolean }) {
   // lilac: a full-width lilac band behind the section
   const band = lilac
     ? "relative isolate py-20 before:absolute before:inset-y-0 before:left-1/2 before:-z-10 before:w-screen before:-translate-x-1/2 before:bg-lilac md:py-28"
     : "";
+  // One block: label, title and text, then its image(s)
+  const single = (block: CaseStudyBlock) => (
+      <article key={block.title}>
+        <div className="grid gap-3 md:grid-cols-[12rem_1fr] md:gap-8">
+          <span className="font-mono text-xs text-muted md:pt-2">{block.label}</span>
+          <div className="max-w-4xl">
+            <h3 className="text-2xl font-medium tracking-tight">{block.title}</h3>
+            <p className="mt-2 text-lg leading-relaxed text-body">{block.text}</p>
+            {block.compact && block.images[0] && (
+              <figure className={`mt-8 ${block.compactWidth ?? "max-w-md"}`}>
+                <ImageSlot src={block.images[0].src} alt={block.images[0].alt} sizes="672px" className={`${block.aspect ?? "aspect-[1.93]"} rounded-xl`} />
+                {block.caption && <figcaption className="mt-3 font-mono text-xs text-muted">{block.caption}</figcaption>}
+              </figure>
+            )}
+          </div>
+        </div>
+        {!block.compact && (
+        <figure className="mt-8">
+          {block.scroll ? (
+            <div className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 md:mx-0 md:px-0">
+              {block.images.map((img) => (
+                <ImageSlot
+                  key={img.src}
+                  src={img.src}
+                  alt={img.alt}
+                  sizes="288px"
+                  className={`${block.aspect ?? "aspect-[1/2]"} w-60 shrink-0 snap-start rounded-2xl md:w-72`}
+                />
+              ))}
+            </div>
+          ) : block.images.length === 0 ? (
+            <ImageSlot src={null} alt="" hint="Image" className={`aspect-[16/9] rounded-xl ${lilac ? "!bg-paper" : "!bg-lilac"}`} />
+          ) : (
+            <div className={`grid gap-4 ${block.images.length > 1 ? "md:grid-cols-2" : ""} ${block.columns === 3 ? "lg:grid-cols-3" : ""}`}>
+              {block.images.map((img) => (
+                <ImageSlot
+                  key={img.src}
+                  src={img.src}
+                  alt={img.alt}
+                  sizes={block.images.length > 1 ? (block.columns === 3 ? "(min-width: 1024px) 352px, (min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 528px, 100vw") : "(min-width: 1152px) 1072px, 100vw"}
+                  className={`${block.aspect ?? "aspect-[1.93]"} rounded-xl`}
+                />
+              ))}
+            </div>
+          )}
+          {block.caption && <figcaption className="mt-3 font-mono text-xs text-muted">{block.caption}</figcaption>}
+        </figure>
+        )}
+      </article>
+  );
   return (
     <section aria-labelledby={`${id}-title`} className={`mt-20 md:mt-28 ${band}`}>
       <h2 id={`${id}-title`} className="text-3xl font-medium tracking-tight md:text-4xl">
         {title}
       </h2>
       <div className="mt-10 space-y-20 md:space-y-28">
-        {blocks.map((block) => (
-          <article key={block.title}>
-            <div className="grid gap-3 md:grid-cols-[12rem_1fr] md:gap-8">
-              <span className="font-mono text-xs text-muted md:pt-2">{block.label}</span>
-              <div className="max-w-2xl">
-                <h3 className="text-2xl font-medium tracking-tight">{block.title}</h3>
-                <p className="mt-2 text-lg leading-relaxed text-body">{block.text}</p>
-                {block.compact && block.images[0] && (
-                  <figure className="mt-8 max-w-md">
-                    <ImageSlot src={block.images[0].src} alt={block.images[0].alt} sizes="448px" className="aspect-[1.93] rounded-xl" />
-                    {block.caption && <figcaption className="mt-3 font-mono text-xs text-muted">{block.caption}</figcaption>}
-                  </figure>
-                )}
-              </div>
-            </div>
-            {!block.compact && (
-            <figure className="mt-8">
-              {block.images.length === 0 ? (
-                <ImageSlot src={null} alt="" hint="Image" className={`aspect-[16/9] rounded-xl ${lilac ? "!bg-paper" : "!bg-lilac"}`} />
-              ) : (
-                <div className={`grid gap-4 ${block.images.length > 1 ? "md:grid-cols-2" : ""} ${block.columns === 3 ? "lg:grid-cols-3" : ""}`}>
+        {groupBlocks(blocks).map((group) => Array.isArray(group) ? (
+          // Phone features: two per row, text on top and phones below
+          <div key={group[0].title} className="grid gap-x-12 gap-y-16 md:grid-cols-2">
+            {group.map((block) => (
+              <article key={block.title}>
+                <span className="font-mono text-xs text-muted">{block.label}</span>
+                <h3 className="mt-3 text-2xl font-medium tracking-tight">{block.title}</h3>
+                <p className="mt-2 max-w-md text-lg leading-relaxed text-body">{block.text}</p>
+                <div className="mt-6 flex gap-4">
                   {block.images.map((img) => (
                     <ImageSlot
                       key={img.src}
                       src={img.src}
                       alt={img.alt}
-                      sizes={block.images.length > 1 ? (block.columns === 3 ? "(min-width: 1024px) 352px, (min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 528px, 100vw") : "(min-width: 1152px) 1072px, 100vw"}
-                      className="aspect-[1.93] rounded-xl"
+                      sizes="224px"
+                      className={`${block.aspect ?? "aspect-[1/2]"} shrink-0 rounded-2xl ${block.images.length > 1 ? "w-36 sm:w-44" : "w-48 sm:w-56"}`}
                     />
                   ))}
                 </div>
-              )}
-              {block.caption && <figcaption className="mt-3 font-mono text-xs text-muted">{block.caption}</figcaption>}
-            </figure>
-            )}
-          </article>
+              </article>
+            ))}
+          </div>
+        ) : (
+          single(group)
         ))}
       </div>
     </section>
@@ -129,7 +178,7 @@ export default async function ProjectPage({ params }: Props) {
 
       <main className="mx-auto max-w-6xl px-5 pb-24 md:px-10">
         {/* What, Why, Contributions, Link */}
-        <dl className="mt-12 grid gap-10 border-b border-line pb-14 sm:grid-cols-2 md:mt-16 lg:grid-cols-4 lg:gap-12">
+        <dl className={`mt-12 grid gap-10 border-b border-line pb-14 md:mt-16 lg:gap-12 ${facts.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
           {facts.map((f) => (
             <div key={f.label}>
               <dt className="text-xl font-medium tracking-tight">{f.label}</dt>
@@ -140,6 +189,13 @@ export default async function ProjectPage({ params }: Props) {
 
         <Blocks id="inside" title="Take a look inside" blocks={study.inside} />
         {study.process && <Blocks id="process" title="How I made it" blocks={study.process} lilac />}
+
+        {study.limitations && (
+          <section aria-labelledby="limits-title" className="mt-20 grid gap-3 md:mt-28 md:grid-cols-[12rem_1fr] md:gap-8">
+            <h2 id="limits-title" className="font-mono text-xs text-muted md:pt-2">Limitations</h2>
+            <p className="max-w-4xl text-lg leading-relaxed text-body">{study.limitations}</p>
+          </section>
+        )}
 
         {/* Next */}
         <div className="mt-24 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8">

@@ -26,6 +26,8 @@ export type CaseStudy = {
   inside: CaseStudyBlock[];
   /** "How I made it": ideas and process. Optional. */
   process?: CaseStudyBlock[];
+  /** Short note on what the project does not cover */
+  limitations?: string;
 };
 
 export type CaseStudyBlock = {
@@ -39,5 +41,13 @@ export type CaseStudyBlock = {
   columns?: 2 | 3;
   /** Show the image small, under the text, instead of full width */
   compact?: boolean;
+  /** Width of the small image, as a Tailwind class. Default: "max-w-md" */
+  compactWidth?: string;
+  /** Image shape as a Tailwind class. Default: "aspect-[1.93]" */
+  aspect?: string;
+  /** Show the images in a row that scrolls sideways (for phone screens) */
+  scroll?: boolean;
+  /** Phone screens: show the text on the left and the phones on the right */
+  phone?: boolean;
   caption?: string;
 };

@@ -122,6 +122,12 @@ body {
 }
 .saturn-ring-1 { width: 118%; height: 58%; }
 .saturn-ring-2 { width: 128%; height: 76%; border-color: var(--paper); transition-delay: 60ms; }
+/* Lift the hovered card so its rings go over the card next to it */
+.saturn-card { position: relative; }
+.saturn-card:hover,
+.saturn-card:focus-within { z-index: 10; }
+.saturn-card:hover .saturn,
+.saturn-card:focus-within .saturn { z-index: 10; }
 .group:hover .saturn-ring,
 .group:focus-within .saturn-ring {
   opacity: 1;

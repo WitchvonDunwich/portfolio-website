@@ -37,7 +37,7 @@ function ProjectCard({ project }: { project: Project }) {
     </>
   );
   return (
-    <li className="group">
+    <li className="saturn-card group">
       {project.caseStudy ? (
         <Link href={`/projects/${project.id}`} className="block">
           {inner}
