@@ -12,8 +12,19 @@ export type Project = {
   image: string | null;
   /** Case study, Figma, live site or Behance link. Optional. */
   link: string | null;
+  /** Text for the link on the project page. Default: the web address */
+  linkLabel?: string;
   /** Optional project page at /projects/<id>. When set, the card opens this page. */
   caseStudy?: CaseStudy;
+};
+
+export type InsidePage = {
+  name: string;
+  text: string;
+  /** Screens of this page. Shown two per row. */
+  shots: { src: string; alt: string; title: string; text: string }[];
+  /** Shape of the screens. Default: "aspect-[1440/900]" */
+  aspect?: string;
 };
 
 export type CaseStudy = {
@@ -24,6 +35,8 @@ export type CaseStudy = {
   contributions: string;
   /** "Take a look inside": the main screens, one block each. */
   inside: CaseStudyBlock[];
+  /** "Take a look inside" grouped by page: a heading and paragraph per page, then its screens. Shown before `inside`. */
+  insidePages?: InsidePage[];
   /** "How I made it": ideas and process. Optional. */
   process?: CaseStudyBlock[];
   /** Title of the process section. Default: "How I made it" */
@@ -54,6 +67,8 @@ export type CaseStudyBlock = {
   caption?: string;
   /** Two per row: text on top, one screen below as wide as the column */
   pair?: boolean;
+  /** Line above the block */
+  divider?: boolean;
   /** Text only, no image and no empty image box */
   textOnly?: boolean;
 };

@@ -6,7 +6,7 @@ import { ImageSlot } from "@/components/ImageSlot";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/features/contact/Footer";
 import { projects } from "@/features/projects/data";
-import type { CaseStudyBlock } from "@/types";
+import type { CaseStudyBlock, InsidePage } from "@/types";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -24,16 +24,16 @@ function groupBlocks(blocks: CaseStudyBlock[]): (CaseStudyBlock | CaseStudyBlock
   return out;
 }
 
-function Blocks({ id, title, blocks, lilac = false }: { id: string; title: string; blocks: CaseStudyBlock[]; lilac?: boolean }) {
+function Blocks({ id, title, blocks, pages, lilac = false }: { id: string; title: string; blocks: CaseStudyBlock[]; pages?: InsidePage[]; lilac?: boolean }) {
   // lilac: a full-width lilac band behind the section
   const band = lilac
     ? "relative isolate py-20 before:absolute before:inset-y-0 before:left-1/2 before:-z-10 before:w-screen before:-translate-x-1/2 before:bg-lilac md:py-28"
     : "";
   // One block: label, title and text, then its image(s)
   const single = (block: CaseStudyBlock) => (
-      <article key={block.title}>
-        <div className="grid gap-3 md:grid-cols-[12rem_1fr] md:gap-8">
-          <span className="font-mono text-xs text-muted md:pt-2">{block.label}</span>
+      <article key={block.title} className={block.divider ? "border-t border-line pt-10" : undefined}>
+        <div className={block.label ? "grid gap-3 md:grid-cols-[12rem_1fr] md:gap-8" : undefined}>
+          {block.label && <span className="font-mono text-xs text-muted md:pt-2">{block.label}</span>}
           <div className="max-w-4xl">
             <h3 className="text-2xl font-medium tracking-tight">{block.title}</h3>
             <p className="mt-2 text-lg leading-relaxed text-body">{block.text}</p>
@@ -85,17 +85,38 @@ function Blocks({ id, title, blocks, lilac = false }: { id: string; title: strin
         {title}
       </h2>
       <div className="mt-10 space-y-20 md:space-y-28">
+        {pages?.map((page) => (
+          // One page: its name and a paragraph, then its screens two per row
+          <article key={page.name} className="border-t border-line pt-10 first:border-t-0 first:pt-0">
+            <div className="max-w-4xl">
+              <h3 className="text-2xl font-medium tracking-tight">
+                <span className="rounded-md bg-lilac px-2 py-0.5 [box-decoration-break:clone]">{page.name}</span>
+              </h3>
+              <p className="mt-2 text-lg leading-relaxed text-body">{page.text}</p>
+            </div>
+            <div className="mt-8 grid gap-x-8 gap-y-10 md:grid-cols-2">
+              {page.shots.map((shot) => (
+                <figure key={shot.src}>
+                  <ImageSlot src={shot.src} alt={shot.alt} sizes="(min-width: 768px) 560px, 100vw" className={`${page.aspect ?? "aspect-[1440/900]"} w-full rounded-xl`} />
+                  <figcaption className="mt-4">
+                    <span className="block font-medium">{shot.title}</span>
+                    <span className="mt-1 block leading-relaxed text-body">{shot.text}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </article>
+        ))}
         {groupBlocks(blocks).map((group) => Array.isArray(group) ? (
           // Phone or pair features: two per row, text on top and images below
           <div key={group[0].title} className="grid gap-x-12 gap-y-16 md:grid-cols-2">
             {group.map((block) => (
-              <article key={block.title}>
-                <span className="font-mono text-xs text-muted">{block.label}</span>
-                <h3 className="mt-3 text-2xl font-medium tracking-tight">{block.title}</h3>
+              <article key={block.title} className="flex flex-col">
+                <h3 className="text-2xl font-medium tracking-tight">{block.title}</h3>
                 <p className="mt-2 max-w-md text-lg leading-relaxed text-body">{block.text}</p>
                 {block.pair ? (
-                  // Pair: one screen, as wide as the column
-                  <div className="mt-6 space-y-4">
+                  // Pair: one screen, as wide as the column. mt-auto keeps the screens in a row lined up.
+                  <div className="mt-auto space-y-4 pt-6">
                     {block.images.map((img) => (
                       <ImageSlot
                         key={img.src}
@@ -107,7 +128,7 @@ function Blocks({ id, title, blocks, lilac = false }: { id: string; title: strin
                     ))}
                   </div>
                 ) : (
-                <div className="mt-6 flex gap-4">
+                <div className="mt-auto flex gap-4 pt-6">
                   {block.images.map((img) => (
                     <ImageSlot
                       key={img.src}
@@ -162,7 +183,7 @@ export default async function ProjectPage({ params }: Props) {
             label: "Link",
             body: (
               <a href={project.link} target="_blank" rel="noreferrer" className="underline decoration-lilac decoration-2 underline-offset-4 hover:text-accent">
-                {project.link.replace(/^https?:\/\//, "")} ↗
+                {project.linkLabel ?? project.link.replace(/^https?:\/\//, "")} ↗
               </a>
             ),
           },
@@ -204,7 +225,7 @@ export default async function ProjectPage({ params }: Props) {
           ))}
         </dl>
 
-        <Blocks id="inside" title="Take a look inside" blocks={study.inside} />
+        <Blocks id="inside" title="Take a look inside" blocks={study.inside} pages={study.insidePages} />
         {study.process && <Blocks id="process" title={study.processTitle ?? "How I made it"} blocks={study.process} lilac />}
 
         {study.limitations && (
@@ -221,7 +242,7 @@ export default async function ProjectPage({ params }: Props) {
           </Link>
           {project.link && (
             <a href={project.link} target="_blank" rel="noreferrer" className="rounded-full bg-accent px-5 py-2.5 text-sm text-paper hover:opacity-90">
-              Visit the site ↗
+              {project.linkLabel ?? "Visit the site"} ↗
             </a>
           )}
         </div>
