@@ -7,7 +7,7 @@ export type EducationItem = {
   current: boolean; // true = "Studying now" badge and a filled dot
   title: string;
   school: string;
-  details: string;
+  details?: string; // optional, e.g. GPA
 };
 
 export const education: EducationItem[] = [

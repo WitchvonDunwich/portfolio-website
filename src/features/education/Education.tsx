@@ -40,7 +40,7 @@ export function Education() {
                   </div>
                   <h3 className="mt-2 text-3xl font-medium leading-tight tracking-tight">{e.title}</h3>
                   <p className="mt-2 text-[15px] text-body">{e.school}</p>
-                  <p className="mt-1 text-sm text-muted">{e.details}</p>
+                  {e.details && <p className="mt-1 text-sm text-muted">{e.details}</p>}
                 </div>
               </li>
             );
