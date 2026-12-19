@@ -1,22 +1,29 @@
-import { ImageSlot } from "@/components/ImageSlot";
 import { Label } from "@/components/Label";
 import { Section } from "@/components/Section";
-import { profile } from "@/config/profile";
-import { aboutLead, aboutStory, quickFacts, skillGroups } from "./data";
+import { aboutLead, aboutPhotos, aboutStory, quickFacts, skillGroups } from "./data";
+import { PhotoStack } from "./PhotoStack";
 
 export function About() {
   return (
     <Section id="about" title="About">
-      <div className="grid gap-12 md:grid-cols-[minmax(0,18rem)_1fr] md:gap-16">
+      <div className="grid gap-12 overflow-x-clip md:grid-cols-[minmax(0,18rem)_1fr] md:gap-16 md:overflow-visible">
         {/* Left: portrait */}
-        <div className="max-w-xs md:max-w-none">
-          <ImageSlot
-            src={profile.portrait}
-            alt={`Portrait of ${profile.name}`}
-            hint="Portrait"
-            sizes="(min-width: 768px) 288px, 100vw"
-            className="aspect-[4/5] !bg-lilac"
-          />
+        <div className="relative isolate max-w-xs md:max-w-none">
+          {/* Lilac splash behind the portrait */}
+          <svg
+            aria-hidden
+            viewBox="0 0 200 200"
+            className="pointer-events-none absolute -left-5 -top-6 -z-10 w-[120%] text-lilac md:-left-24 md:-top-9 md:w-[150%]"
+          >
+            <path
+              fill="currentColor"
+              d="M101 14c22-3 47 4 61 21 12 15 9 34 18 50 9 17 15 37 6 54-10 19-33 25-52 33-18 8-34 22-54 20-21-2-38-18-48-36-9-16-7-35-11-53-4-17-12-35-5-51 8-18 29-26 47-32 13-4 25-5 38-6z"
+            />
+            <circle cx="183" cy="28" r="7" fill="currentColor" />
+            <circle cx="170" cy="12" r="3.5" fill="currentColor" />
+            <circle cx="14" cy="178" r="5" fill="currentColor" />
+          </svg>
+          <PhotoStack photos={aboutPhotos} />
         </div>
 
         {/* Right: story, facts and skills */}

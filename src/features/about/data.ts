@@ -1,3 +1,5 @@
+import { profile } from "@/config/profile";
+
 // About section text. Text in [brackets] is a placeholder. Replace it with your own words.
 
 // Big opening line. Keep it short and calm.
@@ -22,4 +24,15 @@ export const quickFacts = [
   { label: "Based in", value: "Singapore" },
   { label: "Studying", value: "Computer Science, SIM UOW" },
   { label: "Open to", value: "[Internship / full-time, from Month Year]" },
+];
+
+// Photos in the About pile. The first one shows on top. Click the pile to see the next.
+// Put the files in /public/images. Leave src as null to show an empty lilac tile.
+export type AboutPhoto = { src: string | null; alt: string; caption?: string }; // caption is optional
+
+export const aboutPhotos: AboutPhoto[] = [
+  { src: profile.portrait, alt: "Kimberly standing in a cafe" },
+  { src: "/images/about-2.jpg", alt: "Kimberly at the Google sign at DevFest", caption: "[DevFest at Google Singapore]" },
+  { src: "/images/about-3.jpg", alt: "Kimberly and friends looking at a laptop at an event" },
+  { src: "/images/about-4.jpg", alt: "Kimberly showing her laptop to two friends" },
 ];

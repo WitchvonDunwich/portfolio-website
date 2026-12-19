@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { navItems, profile } from "@/config/profile";
 
@@ -29,15 +30,15 @@ export function Navbar() {
         aria-label="Main"
         className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-3 md:flex-row md:items-center md:justify-between md:gap-6 md:py-4 md:px-10"
       >
-        <a href="#top" className="text-lg font-medium tracking-tight">
+        <Link href="/#top" className="text-lg font-medium tracking-tight">
           {profile.name}
-        </a>
+        </Link>
         {/* On phones the links sit under the name and scroll sideways if needed. */}
         <ul className="-mx-5 flex items-center gap-5 overflow-x-auto px-5 font-mono text-xs [scrollbar-width:none] md:mx-0 md:gap-7 md:overflow-visible md:px-0 md:text-[13px]">
           {navItems.map((item) => (
             <li key={item.id} className="shrink-0">
               <a
-                href={`#${item.id}`}
+                href={`/#${item.id}`}
                 aria-current={active === item.id ? "true" : undefined}
                 className={active === item.id ? "text-accent" : "hover:text-accent"}
               >

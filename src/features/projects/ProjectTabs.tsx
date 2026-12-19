@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ImageSlot } from "@/components/ImageSlot";
 import { Section } from "@/components/Section";
 import type { Project, ProjectCategory } from "@/types";
@@ -11,16 +12,21 @@ type Props = {
 };
 
 // The whole Projects section. The tabs sit on the right, on the same line as the title.
-// UX/UI & AI: big image card, then title, one line and tags.
+// UX/UI & AI: big image card, then title and one line.
 function ProjectCard({ project }: { project: Project }) {
   const inner = (
     <>
-      <ImageSlot
-        src={project.image}
-        alt={`${project.title} preview`}
-        sizes="(min-width: 768px) 40vw, 100vw"
-        className="aspect-[16/10] transition-transform duration-200 group-hover:scale-[1.02] motion-reduce:transition-none"
-      />
+      {/* Saturn rings: lilac rings grow out behind the image on hover. Style: .saturn in globals.css */}
+      <div className="saturn relative isolate">
+        <span aria-hidden className="saturn-ring saturn-ring-1" />
+        <span aria-hidden className="saturn-ring saturn-ring-2" />
+        <ImageSlot
+          src={project.image}
+          alt={`${project.title} preview`}
+          sizes="(min-width: 768px) 40vw, 100vw"
+          className="aspect-[16/10] transition-transform duration-200 group-hover:scale-[1.02] motion-reduce:transition-none"
+        />
+      </div>
       <div className="mt-4 flex items-baseline justify-between gap-4">
         <h3 className="text-2xl font-medium leading-tight tracking-tight transition-colors duration-200 group-hover:text-accent">
           {project.title}
@@ -28,18 +34,15 @@ function ProjectCard({ project }: { project: Project }) {
         <span className="shrink-0 font-mono text-xs text-muted">{project.year}</span>
       </div>
       <p className="mt-1.5 text-body">{project.summary}</p>
-      <ul className="mt-3 flex flex-wrap gap-1.5">
-        {project.tags.map((tag) => (
-          <li key={tag} className="rounded-full bg-lilac px-2.5 py-0.5 font-mono text-[11px] text-ink">
-            {tag}
-          </li>
-        ))}
-      </ul>
     </>
   );
   return (
     <li className="group">
-      {project.link ? (
+      {project.caseStudy ? (
+        <Link href={`/projects/${project.id}`} className="block">
+          {inner}
+        </Link>
+      ) : project.link ? (
         <a href={project.link} target="_blank" rel="noreferrer" className="block">
           {inner}
         </a>
@@ -110,7 +113,7 @@ export function ProjectTabs({ categories, projects }: Props) {
   );
 
   return (
-    <Section id="projects" title="Projects" aside={tabs}>
+    <Section id="projects" title="Projects" aside={tabs} className="bg-lilac">
       <div>
         <div id="projects-panel" role="tabpanel" aria-labelledby={`tab-${active}`} className="min-w-0">
           {active === "graphic" ? (

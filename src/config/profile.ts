@@ -13,8 +13,8 @@ export const profile = {
   linkedin: "[https://www.linkedin.com/in/your-name]",
   github: "[https://github.com/your-name]",
   cvUrl: "/cv.pdf", // Put your CV in /public/cv.pdf
-  heroImage: "/images/profile-photo-1.jpg", // Example: "/images/hero.jpg" (put the file in /public/images)
-  portrait: "/images/about-photo-bw.jpg", // Example: "/images/portrait.jpg"
+  heroImage: "/images/about-photo-bw.jpg", // Example: "/images/hero.jpg" (put the file in /public/images)
+  portrait: "/images/profile-photo-1.jpg", // Example: "/images/portrait.jpg"
 };
 
 // Same order as the sections on the page.

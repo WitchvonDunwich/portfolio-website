@@ -107,10 +107,32 @@ body {
   animation: tab-in 250ms ease-out;
 }
 
+/* Project card hover: lilac "Saturn" rings behind the image */
+.saturn-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  border-radius: 9999px;
+  border: 2px solid var(--accent);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(-12deg) scale(0.7);
+  transition: opacity 300ms ease, transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.saturn-ring-1 { width: 118%; height: 58%; }
+.saturn-ring-2 { width: 128%; height: 76%; border-color: var(--paper); transition-delay: 60ms; }
+.group:hover .saturn-ring,
+.group:focus-within .saturn-ring {
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(-12deg) scale(1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .rise, .panel-in { animation: none; opacity: 1; transform: none; }
   .tab-in { animation: none; }
+  .saturn-ring { transition: opacity 150ms ease; transform: translate(-50%, -50%) rotate(-12deg) scale(1); }
   .highlight { animation: none; background-size: 100% 0.32em; }
   .js-reveal [data-reveal] { opacity: 1; transition: none; }
 }
