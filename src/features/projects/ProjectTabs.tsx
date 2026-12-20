@@ -61,9 +61,15 @@ function GraphicTile({ project }: { project: Project }) {
         src={project.image}
         alt={project.title}
         sizes="(min-width: 768px) 33vw, 50vw"
-        className="aspect-[4/5] transition-transform duration-200 group-hover:scale-[1.02] motion-reduce:transition-none"
+        className="aspect-[1080/1528] transition-transform duration-200 group-hover:scale-[1.02] motion-reduce:transition-none"
       />
-      <h3 className="mt-3 font-medium transition-colors group-hover:text-accent">{project.title}</h3>
+      <h3 className="mt-3 font-medium transition-colors group-hover:text-accent">
+        {project.title}
+        {project.link && (
+          <span aria-hidden className="ml-1 inline-block transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none">↗</span>
+        )}
+        {project.link && !project.link.startsWith("/") && <span className="sr-only"> (opens in a new tab)</span>}
+      </h3>
       <p className="font-mono text-[11px] text-muted">
         {project.tags.join(" · ")} · {project.year}
       </p>
@@ -71,7 +77,11 @@ function GraphicTile({ project }: { project: Project }) {
   );
   return (
     <li className="group">
-      {project.link ? (
+      {project.link?.startsWith("/") ? (
+        <Link href={project.link} className="block">
+          {inner}
+        </Link>
+      ) : project.link ? (
         <a href={project.link} target="_blank" rel="noreferrer" className="block">
           {inner}
         </a>
