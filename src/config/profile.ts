@@ -12,7 +12,7 @@ export const profile = {
   email: "by.kimberly.goh@gmail.com",
   linkedin: "https://www.linkedin.com/in/kimberly-goh-k/",
   github: "https://github.com/WitchvonDunwich",
-  cvUrl: "/cv.pdf", // Put your CV in /public/cv.pdf
+  cvUrl: "/resume_Kimberly.pdf", // Put your resume in /public/resume_Kimberly.pdf
   heroImage: "/images/about-photo-bw.jpg", // Example: "/images/hero.jpg" (put the file in /public/images)
   portrait: "/images/profile-photo-1.jpg", // Example: "/images/portrait.jpg"
 };

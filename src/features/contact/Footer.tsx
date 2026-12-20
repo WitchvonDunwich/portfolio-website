@@ -30,7 +30,6 @@ const icon: Record<string, ReactNode> = {
 // Dark footer. It is also the "Contact" section that the navbar links to.
 export function Footer() {
   const links = [
-    { label: "Email", href: `mailto:${profile.email}` },
     { label: "LinkedIn", href: profile.linkedin },
     { label: "GitHub", href: profile.github },
     { label: "Resume", href: profile.cvUrl },
@@ -45,19 +44,26 @@ export function Footer() {
           <span className="text-support">I&rsquo;d love to hear from you.</span>
         </h2>
 
-        <a
-          href={`mailto:${profile.email}`}
-          className="mt-8 inline-block text-lg underline decoration-white/30 underline-offset-4 hover:text-lilac hover:decoration-lilac md:text-xl"
-        >
-          {profile.email}
-        </a>
+        <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="inline-flex items-center gap-2 font-mono text-[13px] text-support">
+            <span aria-hidden>{icon.Email}</span>
+            Say hi →
+          </span>
+          <a
+            href={`mailto:${profile.email}`}
+            className="inline-block text-lg underline decoration-white/30 underline-offset-4 hover:text-lilac hover:decoration-lilac md:text-xl"
+          >
+            {profile.email}
+          </a>
+        </p>
 
         <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 font-mono text-[13px]">
           {links.map((l) => (
             <li key={l.label}>
               <a
                 href={l.href}
-                {...(l.label === "Email" ? {} : { target: "_blank", rel: "noreferrer" })}
+                target="_blank"
+                rel="noreferrer"
                 className="inline-flex items-center gap-2 hover:text-lilac"
               >
                 <span aria-hidden>{icon[l.label]}</span>
